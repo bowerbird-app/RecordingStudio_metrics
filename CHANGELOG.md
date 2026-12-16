@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-16
+
+### Changed
+- Dummy app now pins RecordingStudio_api `v1.31.0`.
+- Root and dummy lockfiles bump `rack` to `3.2.9`, `websocket-driver` to `0.9.2`, and `websocket-extensions` to `0.3.0` for Bundler Audit (PR #37).
+- No gem code changes.
+
+### Upgrade notes
+- Pin `recording_studio_metrics`, `~> 0.11.1`. No migration.
+- Metric registration, `execute`, API exposure, and Admin helper contracts are unchanged.
+
 ## [0.11.0] - 2026-11-25
 
 ### Added
@@ -212,7 +223,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Breakdown supports sum and average; historical timeseries computes population at end of period.
 - PostgreSQL `date_trunc` is isolated behind an adapter; standard metrics wrap database errors.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.9.1...v0.9.2

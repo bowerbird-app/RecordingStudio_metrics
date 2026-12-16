@@ -2,7 +2,17 @@
 
 ## Current dummy pins
 
-Gem version is `0.11.0`. The root and dummy Gemfiles pin Recording Studio `v7.8.0` (`~> 7.8`) and FlatPack `v0.2.0` (`~> 0.2`). The dummy also pins Accessible `v0.55.0`, API `v1.31.0`, Moveable `v6.0.3`, Icons `v0.4.2`, Admin `v2.19.1`, Logs `v0.8.2`, Trashable `v1.2.3`, Cache `v0.7.1`, and Root Switchable `v0.16.1`. The gemspec requires `recording_studio` `>= 7.0`, `< 8.0`. The dummy `config/recording_studio_api.yml` sets `root_type: Workspace` because API 1.26 requires a root type on every API, including public.
+Gem version is `0.11.1`. The root and dummy Gemfiles pin Recording Studio `v7.8.0` (`~> 7.8`) and FlatPack `v0.2.0` (`~> 0.2`). The dummy also pins Accessible `v0.55.0`, API `v1.31.0`, Moveable `v6.0.3`, Icons `v0.4.2`, Admin `v2.19.1`, Logs `v0.8.2`, Trashable `v1.2.3`, Cache `v0.7.1`, and Root Switchable `v0.16.1`. The gemspec requires `recording_studio` `>= 7.0`, `< 8.0`. The dummy `config/recording_studio_api.yml` sets `root_type: Workspace` because API 1.26 requires a root type on every API, including public.
+
+## Upgrading to 0.11.1
+
+`0.11.1` does not change metric registration, `execute`, API exposure, or Admin helper contracts. No gem code changes. Update the host dependency to `recording_studio_metrics`, `~> 0.11.1`.
+
+1. No migrations in this gem.
+2. The dummy app pins RecordingStudio_api `v1.31.0`. API 1.26 requires `root_type` on every API, including public. This dummy sets `root_type: Workspace`.
+3. Root and dummy lockfiles use `rack` `3.2.9`, `websocket-driver` `0.9.2`, and `websocket-extensions` `0.3.0` for Bundler Audit (PR #37).
+
+If you are still on `0.11.0` or older, complete that release's notes first.
 
 ## Upgrading to 0.11.0
 
