@@ -1,2 +1,4 @@
 # Minimal boot config. API 1.12 and later raise when this file is missing.
-shared: {}
+# API 1.26 requires a root recordable type on every API, including public.
+shared:
+  root_type: Workspace

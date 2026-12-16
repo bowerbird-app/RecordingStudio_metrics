@@ -2,9 +2,13 @@
 
 RecordingStudioMetrics integrates only through extension points the companion gems already expose. This run does not open PRs on those repositories.
 
-## RecordingStudio_api (v1.19.0)
+## RecordingStudio_api (v1.31.0)
 
-Done here: `RecordingStudioMetrics::Api.register!(api:)` calls `RecordingStudioApi.register_endpoint` for GET-only `metrics` and `metrics/:resource/:name`. Handlers call `discover` / `execute`. Unknown, unauthorized, and invalid-filter errors are raised as `RecordingStudioApi::NotFoundError`, `AuthorizationError`, and `InvalidActionInputError` so `ApiController` maps them to 404 / 403 / 422. The dummy pin is GitHub tag `v1.19.0`. That tag needs Recording Studio `>= 7.7`, Accessible `>= 0.50`, Moveable `>= 5.0`, `< 7.0`, Logs `>= 0.8.0`, and Trashable `>= 0.17.0`; the dummy pins Moveable `v6.0.3` and Icons `v0.4.2` with `require: false`.
+Done here: `RecordingStudioMetrics::Api.register!(api:)` calls `RecordingStudioApi.register_endpoint` for GET-only `metrics` and `metrics/:resource/:name`. Handlers call `discover` / `execute`. Unknown, unauthorized, and invalid-filter errors are raised as `RecordingStudioApi::NotFoundError`, `AuthorizationError`, and `InvalidActionInputError` so `ApiController` maps them to 404 / 403 / 422. The dummy pin is GitHub tag `v1.31.0` (`~> 1.31`). Gemspec floors are unchanged: Recording Studio `>= 7.7`, Accessible `>= 0.50`, Moveable `>= 5.0`, `< 7.0`, Logs `>= 0.8.0`, and Trashable `>= 0.17.0`. The dummy pins Moveable `v6.0.3` and Icons `v0.4.2` with `require: false`.
+
+API 1.26 requires `root_type` on every API, including public. The dummy sets `root_type: Workspace` in `config/recording_studio_api.yml`.
+
+API 1.31 reads response field types from `output_keys` or the field. A field that passes `openapi:` raises `ConfigurationError`. This gem registers no recordable types and no fields. The `openapi:` hash passed to `register_endpoint` is endpoint documentation (summary, description, tags, query parameters) and stays valid. `returns:` stays unset, so lookup keeps the generic object schema.
 
 1. Dispatch registered endpoints by HTTP verb as well as path. **Done in RS_API v0.6.7+** (`registered_endpoint_request_match` uses `match(path:, http_verb:)`). Metrics stays GET-only by registration, not because the dispatcher ignores the verb.
 
