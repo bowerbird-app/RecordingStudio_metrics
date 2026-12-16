@@ -2,7 +2,7 @@
 
 ## Current dummy pins
 
-Gem version is `0.11.0`. The root and dummy Gemfiles pin Recording Studio `v7.8.0` (`~> 7.8`) and FlatPack `v0.2.0` (`~> 0.2`). The dummy also pins Accessible `v0.55.0`, API `v1.19.0`, Moveable `v6.0.3`, Icons `v0.4.2`, Admin `v2.19.1`, Logs `v0.8.2`, Trashable `v1.2.3`, Cache `v0.7.1`, and Root Switchable `v0.16.1`. The gemspec requires `recording_studio` `>= 7.0`, `< 8.0`.
+Gem version is `0.11.0`. The root and dummy Gemfiles pin Recording Studio `v7.8.0` (`~> 7.8`) and FlatPack `v0.2.0` (`~> 0.2`). The dummy also pins Accessible `v0.55.0`, API `v1.31.0`, Moveable `v6.0.3`, Icons `v0.4.2`, Admin `v2.19.1`, Logs `v0.8.2`, Trashable `v1.2.3`, Cache `v0.7.1`, and Root Switchable `v0.16.1`. The gemspec requires `recording_studio` `>= 7.0`, `< 8.0`. The dummy `config/recording_studio_api.yml` sets `root_type: Workspace` because API 1.26 requires a root type on every API, including public.
 
 ## Upgrading to 0.11.0
 

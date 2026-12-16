@@ -70,8 +70,11 @@ class RecordingStudioMetricsTest < Minitest::Test
     assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_root_switchable", tag: "v0.16.1"'
     assert_includes gemfile, 'gem "recording_studio_root_switchable", "~> 0.16"'
     refute_includes gemfile, 'tag: "v0.16.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_api", tag: "v1.19.0"'
-    assert_includes gemfile, 'gem "recording_studio_api", "~> 1.19"'
+    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_api", tag: "v1.31.0"'
+    assert_includes gemfile, 'gem "recording_studio_api", "~> 1.31"'
+    refute_includes gemfile, 'tag: "v1.19.0"'
+    api_config = File.read(File.expand_path("dummy/config/recording_studio_api.yml", __dir__))
+    assert_includes api_config, "root_type: Workspace"
     refute_includes gemfile, 'tag: "v1.15.0"'
     refute_includes gemfile, 'tag: "v1.2.1"'
     assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_admin", tag: "v2.19.1"'
@@ -327,7 +330,8 @@ class RecordingStudioMetricsTest < Minitest::Test
     assert_includes readme, "dummy GitHub tag `v0.55.0`"
     refute_includes readme, "dummy GitHub tag `v0.54.0`"
     refute_includes readme, "dummy GitHub tag `v0.45.1`"
-    assert_includes readme, "dummy GitHub tag `v1.19.0`"
+    assert_includes readme, "dummy GitHub tag `v1.31.0`"
+    refute_includes readme, "dummy GitHub tag `v1.19.0`"
     refute_includes readme, "dummy GitHub tag `v1.15.0`"
     refute_includes readme, "dummy GitHub tag `v1.2.1`"
     assert_includes readme, "dummy GitHub tag `v2.19.1`"

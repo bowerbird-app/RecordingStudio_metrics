@@ -426,7 +426,8 @@ class MetricsReviewGapsTest < ActiveSupport::TestCase
 
   test "api handlers map errors to rs_api statuses" do
     assert defined?(RecordingStudioApi::NotFoundError)
-    assert_equal "1.19.0", RecordingStudioApi::VERSION
+    assert_equal "1.31.0", RecordingStudioApi::VERSION
+    assert_equal "Workspace", RecordingStudioApi.configuration.root_type
 
     context = api_context(resource: "missing", name: "total")
     assert_raises(RecordingStudioApi::NotFoundError) do

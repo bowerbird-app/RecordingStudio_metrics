@@ -4,7 +4,7 @@ Shared metrics and analytics for Recording Studio recordables and ordinary Activ
 
 This gem is the calculation engine. It does not render charts, authenticate callers, or own recordable business logic. Upgrade notes live in `UPGRADING.md`.
 
-Companion pins used by the dummy host: Recording Studio dummy GitHub tag `v7.8.0`, Accessible dummy GitHub tag `v0.55.0`, Root Switchable dummy GitHub tag `v0.16.1`, API dummy GitHub tag `v1.19.0`, Moveable dummy GitHub tag `v6.0.3` (`require: false`, for API), Icons dummy GitHub tag `v0.4.2` (`require: false`, for Moveable), Admin dummy GitHub tag `v2.19.1`, Logs dummy GitHub tag `v0.8.2`, Trashable dummy GitHub tag `v1.2.3` (`require: false`), Cache dummy GitHub tag `v0.7.1`, FlatPack dummy GitHub tag `v0.2.0`.
+Companion pins used by the dummy host: Recording Studio dummy GitHub tag `v7.8.0`, Accessible dummy GitHub tag `v0.55.0`, Root Switchable dummy GitHub tag `v0.16.1`, API dummy GitHub tag `v1.31.0`, Moveable dummy GitHub tag `v6.0.3` (`require: false`, for API), Icons dummy GitHub tag `v0.4.2` (`require: false`, for Moveable), Admin dummy GitHub tag `v2.19.1`, Logs dummy GitHub tag `v0.8.2`, Trashable dummy GitHub tag `v1.2.3` (`require: false`), Cache dummy GitHub tag `v0.7.1`, FlatPack dummy GitHub tag `v0.2.0`.
 
 ## Architecture
 
