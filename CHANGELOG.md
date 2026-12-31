@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Root and dummy Gemfiles pin Recording Studio `v7.17.0` (`~> 7.17`) and FlatPack `v0.5.42` (`~> 0.5`). Dummy companions: Accessible `v0.70.0`, API `v1.33.0`, Moveable `v6.1.1`, Icons `v0.5.0`, Admin `v2.34.1`, Orderable `v0.12.4` (`require: false`, required by Admin 2.34), Logs `v0.9.0`, Trashable `v1.3.4`, Cache `v0.10.0`, and Root Switchable `v0.22.1`.
 - These are development and test GitHub pins. Runtime gemspec floors stay `recording_studio` `>= 7.0`, `< 8.0`. Metric registration, `execute`, API exposure, and Admin helper contracts are unchanged.
+- Security: lockfile-only dependency updates (action_text-trix 2.1.21, bootsnap 1.27.1, crass 1.0.10, kamal 2.13.0, nokogiri 1.20.0, rdoc 8.2.0, simplecov 1.3.3).
 
 ### Upgrade notes
 - Pin `recording_studio_metrics`, `~> 0.12.0`. No migration in this gem.
