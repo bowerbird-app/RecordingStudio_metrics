@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-31
+
+### Changed
+- Root and dummy Gemfiles pin Recording Studio `v7.17.0` (`~> 7.17`) and FlatPack `v0.5.42` (`~> 0.5`). Dummy companions: Accessible `v0.70.0`, API `v1.33.0`, Moveable `v6.1.1`, Icons `v0.5.0`, Admin `v2.34.1`, Orderable `v0.12.4` (`require: false`, required by Admin 2.34), Logs `v0.9.0`, Trashable `v1.3.4`, Cache `v0.10.0`, and Root Switchable `v0.22.1`.
+- These are development and test GitHub pins. Runtime gemspec floors stay `recording_studio` `>= 7.0`, `< 8.0`. Metric registration, `execute`, API exposure, and Admin helper contracts are unchanged.
+
+### Upgrade notes
+- Pin `recording_studio_metrics`, `~> 0.12.0`. No migration in this gem.
+- Hosts that load Recording Studio 7.17 need FlatPack `>= 0.5.19`. Hosts that load Admin 2.34 also need Orderable `>= 0.12.4`, `< 1.0`.
+
 ## [0.11.1] - 2026-12-16
 
 ### Changed
@@ -223,7 +233,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Breakdown supports sum and average; historical timeseries computes population at end of period.
 - PostgreSQL `date_trunc` is isolated behind an adapter; standard metrics wrap database errors.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bowerbird-app/RecordingStudio_metrics/compare/v0.9.2...v0.10.0
