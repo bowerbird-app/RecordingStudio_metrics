@@ -6,11 +6,10 @@ source "https://rubygems.org"
 gemspec
 
 # recording_studio is not published to RubyGems; resolve the gemspec pin from GitHub.
-gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
+gem "recording_studio", "~> 7.17", github: "bowerbird-app/RecordingStudio", tag: "v7.17.0"
 
-# flat_pack is not published to RubyGems. Recording Studio 7.8 allows >= 0.1.315.
-# This checkout uses flat_pack 0.2.
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.0"
+# flat_pack is not published to RubyGems. Recording Studio 7.17 requires >= 0.5.19.
+gem "flat_pack", "~> 0.5", github: "bowerbird-app/flatpack", tag: "v0.5.42"
 
 gem "devise"
 gem "puma"

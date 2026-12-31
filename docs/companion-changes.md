@@ -2,9 +2,9 @@
 
 RecordingStudioMetrics integrates only through extension points the companion gems already expose. This run does not open PRs on those repositories.
 
-## RecordingStudio_api (v1.31.0)
+## RecordingStudio_api (v1.33.0)
 
-Done here: `RecordingStudioMetrics::Api.register!(api:)` calls `RecordingStudioApi.register_endpoint` for GET-only `metrics` and `metrics/:resource/:name`. Handlers call `discover` / `execute`. Unknown, unauthorized, and invalid-filter errors are raised as `RecordingStudioApi::NotFoundError`, `AuthorizationError`, and `InvalidActionInputError` so `ApiController` maps them to 404 / 403 / 422. The dummy pin is GitHub tag `v1.31.0` (`~> 1.31`). Gemspec floors are unchanged: Recording Studio `>= 7.7`, Accessible `>= 0.50`, Moveable `>= 5.0`, `< 7.0`, Logs `>= 0.8.0`, and Trashable `>= 0.17.0`. The dummy pins Moveable `v6.0.3` and Icons `v0.4.2` with `require: false`.
+Done here: `RecordingStudioMetrics::Api.register!(api:)` calls `RecordingStudioApi.register_endpoint` for GET-only `metrics` and `metrics/:resource/:name`. Handlers call `discover` / `execute`. Unknown, unauthorized, and invalid-filter errors are raised as `RecordingStudioApi::NotFoundError`, `AuthorizationError`, and `InvalidActionInputError` so `ApiController` maps them to 404 / 403 / 422. The dummy pin is GitHub tag `v1.33.0` (`~> 1.33`). Gemspec floors are unchanged: Recording Studio `>= 7.7`, Accessible `>= 0.50`, Moveable `>= 5.0`, `< 7.0`, Logs `>= 0.8.0`, and Trashable `>= 0.17.0`. The dummy pins Moveable `v6.1.1` and Icons `v0.5.0` with `require: false`.
 
 API 1.26 requires `root_type` on every API, including public. The dummy sets `root_type: Workspace` in `config/recording_studio_api.yml`.
 
@@ -21,20 +21,20 @@ Needed from the API gem:
 2. Optional: a documented hook to attach OpenAPI query parameters for filters/interval/start/end without putting that logic in each handler. (This gem currently passes an `openapi[:parameters]` array on the execute endpoint.)
 3. Optional: `RegisteredEndpointsController` support for handler `{ json:, status: }` results. Status codes currently require raising the API error classes above.
 
-## RecordingStudio_admin (v2.19.1)
+## RecordingStudio_admin (v2.34.1)
 
-Done here: `RecordingStudioMetrics::Admin` converts results into scalar values and `{ name:, data: [{ x:, y: }] }` series. It does not construct `RecordingStudioAdmin::Widget` or authorize Admin. The dummy host builds Admin widgets with Admin's Widget API and `summary_value` / `chart_series_proc`. `Admin.attach_filters(screen, identifier, only:)` maps chosen metric filters onto `Screen.filter` and passes chosen filter values into `execute`. The dummy app registers a `MetricsAnalyticsScreen` that uses those public APIs. The dummy pin is GitHub tag `v2.19.1`. Admin `v2.19.1` also loads RecordingStudio_logs. The dummy pin for Logs is GitHub tag `v0.8.2`.
+Done here: `RecordingStudioMetrics::Admin` converts results into scalar values and `{ name:, data: [{ x:, y: }] }` series. It does not construct `RecordingStudioAdmin::Widget` or authorize Admin. The dummy host builds Admin widgets with Admin's Widget API and `summary_value` / `chart_series_proc`. `Admin.attach_filters(screen, identifier, only:)` maps chosen metric filters onto `Screen.filter` and passes chosen filter values into `execute`. The dummy app registers a `MetricsAnalyticsScreen` that uses those public APIs. The dummy pin is GitHub tag `v2.34.1`. Admin `v2.34.1` also loads RecordingStudio_logs and RecordingStudio_orderable. The dummy pin for Logs is GitHub tag `v0.9.0`. The dummy pin for Orderable is GitHub tag `v0.12.4` (`require: false`).
 
 Needed from the Admin gem:
 
 1. `RecordingStudioAdmin::Screen.metric_card(identifier, **)` and `metric_chart(identifier, **)` DSL methods that call the metrics execution service. Screen currently has `summary`, `chart`, `widget`, and `query` only.
 2. Optional: a first-class filter bridge so a declared metric filter can be attached as a screen filter without copying filter metadata by hand. (`Admin.attach_filters(..., only:)` is the host-side workaround.)
 
-## RecordingStudio_cache (v0.7.1)
+## RecordingStudio_cache (v0.10.0)
 
 Done here: when Cache is loaded and the context has a Recording (`id` + `root_recording_id`), fetches use `RecordingStudioCache.fetch` with a vary hash that includes metric id, definition version, authorization scope, filters, interval, and timezone.
 
-The dummy pin is GitHub tag `v0.7.1`. Hosts with access should add the gem.
+The dummy pin is GitHub tag `v0.10.0`. Hosts with access should add the gem.
 
 Needed from the Cache gem:
 
